@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niké Brouwer – Creator Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #F5F0E8;
+    --earth: #2C2318;
+    --moss: #3B5C2F;
+    --moss-light: #E8EFE5;
+    --clay: #C4784A;
+    --cream: #FDFAF5;
+    --muted: #7A6E62;
+    --border: rgba(44,35,24,0.12);
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--earth); font-size: 16px; line-height: 1.6; }
+
+  .hero { min-height: 100vh; background: var(--earth); display: grid; grid-template-rows: auto 1fr; position: relative; overflow: hidden; }
+
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 40% at 80% 30%, rgba(196,120,74,0.18) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(59,92,47,0.2) 0%, transparent 50%); pointer-events: none; }
+
+  nav { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: rgba(255,255,255,0.9); letter-spacing: 0.05em; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+
+  .nav-links a:hover { color: rgba(255,255,255,0.9); }
+
+  .hero-content { position: relative; z-index: 10; display: flex; flex-direction: column; justify-content: center; padding: 5rem 3rem 6rem; max-width: 700px; }
+
+  .hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--clay); margin-bottom: 1.5rem; font-weight: 500; }
+
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 400; color: #FDFAF5; line-height: 1.05; margin-bottom: 1.5rem; }
+
+  h1 em { font-style: italic; color: var(--clay); }
+
+  .hero-bio { font-size: 1.05rem; color: rgba(253,250,245,0.65); max-width: 500px; line-height: 1.75; margin-bottom: 2.5rem; }
+
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; background: var(--clay); color: #fff; padding: 0.9rem 2rem; border-radius: 2px; text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; width: fit-content; transition: background 0.2s; }
+
+  .hero-cta:hover { background: #b5683c; }
+
+  section { padding: 6rem 3rem; }
+
+  .section-eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay); margin-bottom: 0.75rem; font-weight: 500; }
+
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.5rem; }
+
+  .section-intro { font-size: 1.05rem; color: var(--muted); max-width: 580px; line-height: 1.75; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+  .about-image-placeholder { aspect-ratio: 3/4; background: var(--sand); border-radius: 2px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+
+  .about-image-placeholder::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--moss-light) 0%, var(--sand) 100%); }
+
+  .placeholder-text { position: relative; z-index: 1; font-size: 0.8rem; color: var(--muted); text-align: center; padding: 2rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+
+  .tag { padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 100px; font-size: 0.8rem; color: var(--muted); }
+
+  .content-section { background: var(--sand); }
+
+  .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+
+  .content-card { background: var(--cream); border-radius: 2px; overflow: hidden; }
+
+  .content-thumb { aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; }
+
+  .content-thumb-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; padding: 1rem; }
+
+  .content-card-meta { padding: 1rem; }
+
+  .content-type { font-size: 0.7rem; color: var(--clay); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+
+  .content-desc { font-size: 0.88rem; color: var(--earth); line-height: 1.5; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); margin-top: 3rem; border: 1px solid var(--border); }
+
+  .service-item { background: var(--cream); padding: 2.5rem; }
+
+  .service-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--clay); opacity: 0.3; line-height: 1; margin-bottom: 1rem; }
+
+  .service-name { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.75rem; }
+
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  .price-range { margin-top: 1.25rem; font-size: 0.8rem; color: var(--clay); font-weight: 500; letter-spacing: 0.05em; }
+
+  .contra-note { margin-top: 2.5rem; padding: 1.5rem 2rem; border-left: 3px solid var(--clay); background: var(--sand); }
+
+  .contra-note p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; font-style: italic; }
+
+  .brands-section { background: var(--earth); color: #FDFAF5; }
+
+  .brands-section .section-title { color: #FDFAF5; }
+
+  .brands-section .section-eyebrow { color: var(--clay); }
+
+  .brands-section .section-intro { color: rgba(253,250,245,0.6); }
+
+  .brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); margin-top: 3rem; border: 1px solid rgba(255,255,255,0.08); }
+
+  .brand-item { background: var(--earth); padding: 2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .brand-name { font-size: 1rem; font-weight: 500; color: #FDFAF5; }
+
+  .brand-type { font-size: 0.78rem; color: rgba(253,250,245,0.4); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+  .contact-row { display: flex; flex-direction: column; gap: 0.2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+
+  .contact-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+
+  .contact-value { font-size: 1rem; color: var(--earth); }
+
+  .contact-value a { color: var(--clay); text-decoration: none; }
+
+  .platforms { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+  .platform-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+
+  .platform-name { font-size: 0.9rem; font-weight: 500; }
+
+  .platform-handle { font-size: 0.88rem; color: var(--clay); }
+
+  footer { background: var(--earth); padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); }
+
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 2.5rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .content-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .brands-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-split { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <nav>
+    <div class="nav-logo">Niké Brouwer</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Creator · Athlete · Storyteller</p>
+    <h1>Running <em>towards</em> the wild places</h1>
+    <p class="hero-bio">Ultra trail runner, triathlete, and adventure content creator with 6+ years living and creating in Indonesia. I go where most cameras don't.</p>
+    <a href="mailto:brouwerhenrietta@gmail.com" class="hero-cta">Work with me →</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-eyebrow">Who I am</p>
+      <h2 class="section-title">Adventure athlete & content creator in the heart of Indonesia</h2>
+      <p class="section-intro">I create immersive, authentic content at the intersection of sport, raw landscape, and Indonesian culture. My audience is active, outdoors-obsessed, and highly engaged — built through genuine storytelling, not virality chasing.</p>
+      <p class="section-intro" style="margin-top: 1rem;">Based in Bali and Lombok, Indonesia, with a base in Sembalun at the foot of Mount Rinjani, I have access to landscapes and stories that most creators simply can't reach.</p>
+      <div class="tags">
+        <span class="tag">Trail Running</span>
+        <span class="tag">Ultra Endurance</span>
+        <span class="tag">Adventure Travel</span>
+        <span class="tag">Indonesia</span>
+        <span class="tag">Mountain Expeditions</span>
+        <span class="tag">Triathlon</span>
+        <span class="tag">Lombok</span>
+        <span class="tag">Bali</span>
+      </div>
+    </div>
+    <div>
+      <div class="about-image-placeholder">
+        <div class="placeholder-text">Your hero photo<br><br>Portrait or action shot<br>Rinjani / trails</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="content-section">
+  <p class="section-eyebrow">Content portfolio</p>
+  <h2 class="section-title">What I create</h2>
+  <p class="section-intro">From raw trail footage to polished brand campaigns — across Instagram and TikTok, shot on location across Indonesia.</p>
+
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="content-thumb" style="background: #DDE8D8;">
+        <div class="content-thumb-label">Reel / short form<br>action content</div>
+      </div>
+      <div class="content-card-meta">
+        <div class="content-type">Reels & Short Form</div>
+        <div class="content-desc">Trail running POV, race day, expedition footage — raw, cinematic, and high-energy</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-thumb" style="background: #EDE5D8;">
+        <div class="content-thumb-label">Brand collab<br>photography</div>
+      </div>
+      <div class="content-card-meta">
+        <div class="content-type">Brand Photography</div>
+        <div class="content-desc">Gear, apparel, eyewear, and outdoor products shot against world-class natural backdrops</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-thumb" style="background: #D8DDE8;">
+        <div class="content-thumb-label">Lifestyle &<br>culture content</div>
+      </div>
+      <div class="content-card-meta">
+        <div class="content-type">Lifestyle & Story</div>
+        <div class="content-desc">Life in Sembalun and Bali, Sasak culture, women in adventure — content with real depth</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-thumb" style="background: #E8DDD8;">
+        <div class="content-thumb-label">Hotel &<br>travel content</div>
+      </div>
+      <div class="content-card-meta">
+        <div class="content-type">Travel & Accommodation</div>
+        <div class="content-desc">Eco stays, property experiences, and travel storytelling across Indonesia</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-thumb" style="background: #D8E8E4;">
+        <div class="content-thumb-label">Race & event<br>coverage</div>
+      </div>
+      <div class="content-card-meta">
+        <div class="content-type">Race & Events</div>
+        <div class="content-desc">Ultra trail, marathon, charity fundraisers, multi-day expeditions and challenge events</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="content-thumb" style="background: #E8E4D8;">
+        <div class="content-thumb-label">UGC for<br>brands</div>
+      </div>
+      <div class="content-card-meta">
+        <div class="content-type">UGC (Brand Use)</div>
+        <div class="content-desc">Delivered as raw files for brands to use across their own channels — no posting required</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-eyebrow">Services</p>
+  <h2 class="section-title">How we can work together</h2>
+  <p class="section-intro">Flexible across paid partnerships, long-term ambassadorships, and contra arrangements. Let's find what works.</p>
+
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name">UGC video (brand use only)</div>
+      <div class="service-desc">Edited reel or short-form video delivered as a raw file for your brand's own channels. Shot on location in Lombok or Bali. Includes 2 rounds of revision.</div>
+      <div class="price-range">Rates on request</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name">Influencer post (Instagram reel)</div>
+      <div class="service-desc">Posted to @nikeetje with brand tag and story share. Includes usage rights. Reaches an active, outdoors-focused audience across Indonesia and internationally.</div>
+      <div class="price-range">Rates on request</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name">Content bundle</div>
+      <div class="service-desc">Reel + static images + Stories. Ideal for product launch, hotel stay, event activation, or campaign. Custom scoped to your brief.</div>
+      <div class="price-range">Rates on request</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-name">Brand ambassador</div>
+      <div class="service-desc">Ongoing partnership — regular content, race and expedition coverage, affiliate integration, and authentic long-term brand storytelling. Minimum 3 months.</div>
+      <div class="price-range">Rates on request</div>
+    </div>
+  </div>
+
+  <div class="contra-note">
+    <p>Open to contra arrangements, gifting, and experience-based collabs where it's a genuine fit — think stays, gear, adventures, and experiences I'd actually use and love.</p>
+  </div>
+</section>
+
+<section class="brands-section">
+  <p class="section-eyebrow">Partnerships</p>
+  <h2 class="section-title">Brands & partners I've worked with</h2>
+  <p class="section-intro">From athlete sponsorships and gear partnerships to eco stays, eyewear, and adventure experiences across Southeast Asia.</p>
+
+  <div class="brands-grid">
+    <div class="brand-item">
+      <div class="brand-name">Pioneer Camp Gear</div>
+      <div class="brand-type">Outdoor Equipment</div>
+    </div>
+    <div class="brand-item">
+      <div class="brand-name">Epixlore</div>
+      <div class="brand-type">Adventure</div>
+    </div>
+    <div class="brand-item">
+      <div class="brand-name">Unstoppable Culture</div>
+      <div class="brand-type">Eyewear & Lifestyle</div>
+    </div>
+    <div class="brand-item">
+      <div class="brand-name">De Klumpu</div>
+      <div class="brand-type">Eco Stay & Culture</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-split">
+    <div>
+      <p class="section-eyebrow">Get in touch</p>
+      <h2 class="section-title">Let's create something together</h2>
+      <p class="section-intro">Whether you're a brand, hotel, gear company, or event organiser — I'd love to hear from you. Based in Bali and Lombok, available for travel across Southeast Asia and beyond.</p>
+
+      <div class="contact-details">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="mailto:brouwerhenrietta@gmail.com">brouwerhenrietta@gmail.com</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Based in</span>
+          <span class="contact-value">Bali & Lombok, Indonesia</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Available for</span>
+          <span class="contact-value">Brand collabs · Hotel stays · Athlete sponsorships · Expeditions · Events</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-eyebrow" style="margin-top: 0;">Find me</p>
+      <div class="platforms">
+        <div class="platform-row">
+          <span class="platform-name">Instagram</span>
+          <span class="platform-handle">@nikeetje</span>
+        </div>
+        <div class="platform-row">
+          <span class="platform-name">TikTok</span>
+          <span class="platform-handle">@buleplai</span>
+        </div>
+        <div class="platform-row">
+          <span class="platform-name">Elevation Lab</span>
+          <span class="platform-handle">@elevationlab.co</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Niké Brouwer</div>
+  <div class="footer-copy">© 2026 · Bali & Lombok, Indonesia · brouwerhenrietta@gmail.com</div>
+</footer>
+
+</body>
+</html>
